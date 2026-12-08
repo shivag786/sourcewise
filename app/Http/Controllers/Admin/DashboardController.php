@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\{CaseStudy, ComparisonRow, Department, Faq, Guarantee, Role, SecurityItem, Service, Spotlight, Step, Testimonial};
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        // [label, count, route, icon]
+        $sections = [
+            ['Services',         Service::count(),       'services.index',        'grid'],
+            ['Spotlights',       Spotlight::count(),     'spotlights.index',      'star'],
+            ['Case studies',     CaseStudy::count(),     'case-studies.index',    'briefcase'],
+            ['Steps',            Step::count(),          'steps.index',           'steps'],
+            ['Guarantees',       Guarantee::count(),     'guarantees.index',      'badge'],
+            ['Comparison rows',  ComparisonRow::count(), 'comparison-rows.index', 'table'],
+            ['Security items',   SecurityItem::count(),  'security-items.index',  'lock'],
+            ['FAQs',             Faq::count(),           'faqs.index',            'help'],
+            ['Testimonials',     Testimonial::count(),   'testimonials.index',    'quote'],
+            ['Departments',      Department::count(),    'departments.index',     'users'],
+            ['Roles',            Role::count(),          'departments.index',     'users'],
+        ];
+
+        return view('admin.dashboard', compact('sections'));
+    }
+}

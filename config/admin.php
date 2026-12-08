@@ -1,0 +1,28 @@
+<?php
+
+return [
+    // Folder inside /public where the website's images live (used for uploads and previews).
+    'image_folder' => 'images',
+
+    // Sidebar: group => [route name (without "admin.") => [label, icon]]
+    'nav' => [
+        'Overview' => [
+            'dashboard'     => ['Dashboard', 'home'],
+            'settings.edit' => ['Settings', 'settings'],
+        ],
+        'Website content' => [
+            'services.index'        => ['Services', 'grid'],
+            'spotlights.index'      => ['Spotlights', 'star'],
+            'case-studies.index'    => ['Case studies', 'briefcase'],
+            'steps.index'           => ['How it works', 'steps'],
+            'guarantees.index'      => ['Guarantees', 'badge'],
+            'comparison-rows.index' => ['Comparison table', 'table'],
+            'security-items.index'  => ['Security', 'lock'],
+            'faqs.index'            => ['FAQs', 'help'],
+            'testimonials.index'    => ['Testimonials', 'quote'],
+        ],
+        'Team' => [
+            'departments.index' => ['Departments & roles', 'users'],
+        ],
+    ],
+];
