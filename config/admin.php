@@ -8,6 +8,7 @@ return [
     'nav' => [
         'Overview' => [
             'dashboard'     => ['Dashboard', 'home'],
+            'leads.index'   => ['Enquiries', 'inbox'],
             'settings.edit' => ['Settings', 'settings'],
         ],
         'Website content' => [

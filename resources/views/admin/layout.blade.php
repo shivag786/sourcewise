@@ -115,7 +115,7 @@
         .field { display: grid; gap: 7px; }
         .field > span { font-weight: 700; font-size: 14px; }
         .field small { color: var(--muted); font-size: 13px; }
-        input[type=text], input[type=number], input[type=email], input[type=password], input[type=datetime-local], textarea, select {
+        input[type=text], input[type=number], input[type=email], input[type=password], input[type=datetime-local], input[type=search], input[type=tel], textarea, select {
             width: 100%; font: inherit; padding: 10px 14px; border: 1px solid #d0d5dd; border-radius: 10px; background: var(--white); color: var(--text);
             box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s, box-shadow .15s;
         }
@@ -171,6 +171,35 @@
         .auth-form .form { width: 100%; max-width: 380px; }
         .auth-form h1 { font-size: 30px; margin: 0; font-weight: 800; letter-spacing: -.02em; }
 
+        /* ---------- settings ---------- */
+        .tabs-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; }
+        .tabs-nav a { padding: 7px 14px; border-radius: 99px; background: var(--white); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+        .tabs-nav a:hover { border-color: var(--accent); color: var(--accent); }
+        .muted-help { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+        .remove-img { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--danger); margin-top: 8px; cursor: pointer; }
+        .save-bar { position: sticky; bottom: 0; padding: 14px 0; background: linear-gradient(transparent, var(--bg) 35%); }
+        .nav-badge { margin-left: auto; background: var(--accent); color: #fff; border-radius: 99px; font-size: 12px; font-weight: 800; padding: 1px 8px; }
+
+        /* ---------- enquiries ---------- */
+        .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+        .filters input[type=search] { max-width: 280px; }
+        .filters select { width: auto; }
+        .status { display: inline-block; border-radius: 99px; padding: 3px 11px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+        .status-new { background: var(--accent-soft); color: var(--accent); }
+        .status-contacted { background: #eaf1fd; color: #2459b3; }
+        .status-qualified { background: #f2ebfd; color: #6b3fb8; }
+        .status-won { background: var(--ok-soft); color: var(--ok); }
+        .status-lost { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+        tr.clickable { cursor: pointer; }
+        .detail { display: grid; grid-template-columns: 170px 1fr; gap: 12px 20px; margin: 0; }
+        .detail dt { color: var(--muted); font-weight: 600; font-size: 14px; }
+        .detail dd { margin: 0; font-weight: 600; word-break: break-word; }
+        .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+        .pager-admin { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+        .pager-admin a, .pager-admin span { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
+        .pager-admin span.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+        @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .detail { grid-template-columns: 1fr; gap: 2px; } .detail dd { margin-bottom: 10px; } }
+
         .scrim { display: none; }
         @media (max-width: 900px) {
             .side { transform: translateX(-100%); }
@@ -202,6 +231,7 @@
                     <a href="{{ route('admin.' . $route) }}"
                        @class(['active' => request()->routeIs('admin.' . explode('.', $route)[0] . '*') || ($route === 'departments.index' && request()->routeIs('admin.roles.*'))])>
                         <x-admin.icon :name="$icon" />{{ $label }}
+                        @if ($route === 'leads.index' && ($newLeads = \App\Models\Lead::where('status', 'new')->count()))<span class="nav-badge">{{ $newLeads }}</span>@endif
                     </a>
                 @endforeach
             @endforeach
@@ -300,5 +330,6 @@
         });
     });
 </script>
+@stack('scripts')
 </body>
 </html>

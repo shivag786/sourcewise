@@ -1,11 +1,16 @@
 :root{
   --navy:#0B1320; --cream:#F6F3EC; --orange:#F2711C; --orange-dk:#C4520A;
   --line:#E7E3DA; --line-2:#D9D4CA; --muted:#4A5466;
-  --display:'Inter Display','Inter',system-ui,sans-serif;
+  /* Fonts are chosen in Admin > Settings; the layout overrides these two. */
+  --display:'Libre Franklin',system-ui,sans-serif;
+  --body:'Source Sans 3',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);font-family:Inter,system-ui,sans-serif;color:var(--navy)}
+body{margin:0;background:var(--cream);font-family:var(--body);color:var(--navy);font-size:16.5px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
 em{font-style:normal}
 a{color:var(--orange-dk)}
 a:hover{color:var(--navy)}
@@ -61,11 +66,62 @@ input[type=range]{accent-color:var(--orange)}
 .size-opt input:checked + span{background:var(--navy);color:var(--cream);border-color:var(--navy)}
 .size-opt input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
 
+/* ---------- header ---------- */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:50;border-bottom:1px solid rgba(246,243,236,.12)}
+.site-header__in{max-width:1240px;margin:0 auto;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream);flex:0 0 auto}
+.brand:hover{color:var(--cream)}
+.brand__name{font-weight:700;font-size:24px;letter-spacing:-.02em}
+.brand__logo{display:block;height:40px;width:auto;max-width:200px;object-fit:contain}
+.nl a[aria-current=page]{color:var(--orange)}
+.menu-toggle{display:none;width:46px;height:46px;border-radius:12px;border:1px solid rgba(246,243,236,.3);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--cream);transition:transform .3s,opacity .3s}
+.menu-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{background:#0B1320;border-top:1px solid rgba(246,243,236,.12);padding:8px 22px 26px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.mobile-menu nav{display:flex;flex-direction:column}
+.mobile-menu nav a{color:var(--cream);text-decoration:none;font-size:19px;font-weight:500;padding:15px 0;border-bottom:1px solid rgba(246,243,236,.1)}
+.mobile-menu__foot{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.mobile-menu__foot a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:600;text-decoration:none;color:var(--cream);border:1px solid rgba(246,243,236,.3)}
+.mobile-menu__foot a.btn{border:0}
+
+/* ---------- floating call / WhatsApp ---------- */
+.float-contact{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.float-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transition:transform .3s,box-shadow .3s}
+.float-btn:hover{transform:translateY(-3px)}
+.float-btn--wa{padding:0 20px 0 16px;background:#0B1320;color:var(--cream);border:1px solid rgba(242,113,28,.6)}
+.float-btn--wa:hover{color:var(--cream)}
+.float-btn--call{width:56px;background:var(--orange);color:var(--navy)}
+.float-btn--call:hover{color:var(--navy)}
+
+/* ---------- lead form ---------- */
+.lead-field{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}
+.lead-field input,.lead-field select,.lead-field textarea{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:#fff;min-height:48px;color:var(--navy);width:100%}
+.lead-field .opt{font-weight:400;color:#6B7485}
+.lead-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}
+.field-error{margin:0;font-size:13px;color:#A12A1E;font-weight:500}
+.lead-field.has-error input,.lead-field.has-error select{border-color:#A12A1E}
+
 /* responsive */
 @media (max-width:900px){
   .hide-m{display:none !important}
+  .menu-toggle{display:inline-flex}
+  .site-header__in{padding:16px 20px}
   .h1{font-size:46px !important}
   .h2{font-size:36px !important}
   .pad-m{padding:56px 22px !important}
+}
+@media (max-width:600px){
+  .hide-s{display:none !important}
+  .h1{font-size:40px !important}
+  .h2{font-size:32px !important}
+  .lead-row{grid-template-columns:1fr}
+  .float-contact{right:16px;bottom:16px}
+  .float-btn--wa{width:56px;padding:0}
+  .float-btn--wa .pulse{display:none}
+  .brand__name{font-size:21px}
+  .brand__logo{height:34px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}

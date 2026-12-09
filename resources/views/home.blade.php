@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sourcewise — Dedicated Offshore Staffing for UK Businesses')
-@section('description', 'Dedicated offshore professionals for UK businesses: accountants, developers, marketers, support agents and admin staff on UK hours. You interview and choose. We employ, equip and manage them.')
+{{-- Page title and description come from Admin > Settings > Search engines --}}
 
 @push('styles')
 <style>
@@ -51,7 +50,7 @@
 
 {{-- ============ HERO ============ --}}
 <section id="top" style="position:relative; background:#0B1320; color:#F6F3EC; overflow:hidden">
-    <img class="kb" src="{{ asset('images/9.jfif') }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.42">
+    <img class="kb" src="{{ setting_image('img_hero') }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.42">
     <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(11,19,32,0.97) 0%, rgba(11,19,32,0.88) 45%, rgba(11,19,32,0.55) 100%)"></div>
 
     <div style="position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:170px 28px 104px; display:flex; flex-wrap:wrap; gap:64px; align-items:center">
@@ -82,28 +81,49 @@
 
         {{-- LEAD FORM --}}
         <div id="get-started" class="up d2" style="flex:1 1 400px; min-width:0; max-width:470px; scroll-margin-top:40px">
-            <div style="background:rgba(246,243,236,0.97); color:#0B1320; border-radius:26px; padding:34px; box-shadow:0 50px 100px -40px rgba(0,0,0,0.7); border:1px solid rgba(242,113,28,0.45)">
+            <div class="pad-card" style="background:rgba(246,243,236,0.97); color:#0B1320; border-radius:26px; padding:34px; box-shadow:0 50px 100px -40px rgba(0,0,0,0.7); border:1px solid rgba(242,113,28,0.45)">
                 @if (session('lead_email'))
                     @php $r = session('lead_role'); @endphp
-                    <div class="up" style="display:flex; flex-direction:column; gap:16px">
+                    <div class="up" data-lead-sent style="display:flex; flex-direction:column; gap:16px">
                         <div style="width:54px; height:54px; border-radius:50%; border:1.5px solid #F2711C; display:flex; align-items:center; justify-content:center">
                             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#C4520A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </div>
-                        <h2 class="font-display" style="font-weight:700; font-size:28px; margin:0; letter-spacing:-0.02em">Thank you. Your profiles are being prepared.</h2>
-                        <p style="margin:0; font-size:15px; color:#4A5466; line-height:1.6">We'll email matching <strong style="color:#0B1320">{{ $r && !str_starts_with($r, 'Not sure') ? $r : 'professional' }}</strong> profiles to {{ session('lead_email') }}. Prefer to talk it through?</p>
-                        <a class="btn" href="https://calendly.com/" style="text-align:center; background:#0B1320; color:#F6F3EC; text-decoration:none; font-weight:600; border-radius:999px; padding:17px; min-height:54px">Book a 20-minute consultation</a>
-                        <a href="https://wa.me/" style="text-align:center; color:#0B1320; text-decoration:none; font-weight:600; border-radius:999px; padding:15px; border:1px solid #D9D4CA; min-height:50px">Message us on WhatsApp</a>
+                        <h2 class="font-display" style="font-weight:700; font-size:28px; margin:0; letter-spacing:-0.02em">Thanks, {{ session('lead_name', 'there') }}. We're on it.</h2>
+                        <p style="margin:0; font-size:15.5px; color:#4A5466; line-height:1.6">Someone from our team will be in touch shortly about your <strong style="color:#0B1320">{{ $r && !str_starts_with($r, 'Not sure') ? $r : 'role' }}</strong>. We've also sent a note to {{ session('lead_email') }}. Prefer to talk it through now?</p>
+                        @if (setting('calendly_url'))
+                            <a class="btn" href="{{ setting('calendly_url') }}" target="_blank" rel="noopener" style="text-align:center; background:#0B1320; color:#F6F3EC; text-decoration:none; font-weight:600; border-radius:999px; padding:17px; min-height:54px">Book a 20-minute consultation</a>
+                        @endif
+                        @if (setting('whatsapp'))
+                            <a href="{{ site_whatsapp() }}" target="_blank" rel="noopener" style="text-align:center; color:#0B1320; text-decoration:none; font-weight:600; border-radius:999px; padding:15px; border:1px solid #D9D4CA; min-height:50px">Message us on WhatsApp</a>
+                        @endif
                     </div>
                 @else
-                    <form method="POST" action="{{ route('lead.store') }}" novalidate style="display:flex; flex-direction:column; gap:18px">
+                    <form method="POST" action="{{ route('lead.store') }}" novalidate data-lead-form style="display:flex; flex-direction:column; gap:16px">
                         @csrf
+                        {{-- filled in by js/site.js --}}
+                        <input type="hidden" name="page_url"><input type="hidden" name="referrer">
+                        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+                        {{-- spam trap: hidden from people, bots fill it in --}}
+                        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
                         <div>
                             <div style="font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#C4520A; margin-bottom:10px">Free · No commitment</div>
                             <h2 class="font-display" style="font-weight:700; font-size:28px; line-height:1.15; margin:0; letter-spacing:-0.02em">Tell us who you need. Get 3 matching profiles.</h2>
                         </div>
 
-                        <label style="display:flex; flex-direction:column; gap:7px; font-size:13.5px; font-weight:600">Role
-                            <select name="role" id="lead-role" style="font:inherit; font-weight:400; font-size:15px; padding:13px 14px; border-radius:12px; border:1px solid #D9D4CA; background:#FFFFFF; min-height:48px; color:#0B1320">
+                        <div class="lead-row">
+                            <label @class(['lead-field', 'has-error' => $errors->has('name')])>Your name
+                                <input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required>
+                                @error('name')<span class="field-error">{{ $message }}</span>@enderror
+                            </label>
+                            <label @class(['lead-field', 'has-error' => $errors->has('phone')])><span>Phone <span class="opt">(optional)</span></span>
+                                <input type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" placeholder="07…">
+                                @error('phone')<span class="field-error">{{ $message }}</span>@enderror
+                            </label>
+                        </div>
+
+                        <label @class(['lead-field', 'has-error' => $errors->has('role')])>Role
+                            <select name="role" id="lead-role" required>
                                 <option value="">Choose a role…</option>
                                 @foreach ($departments as $dept)
                                     <optgroup label="{{ $dept['label'] }}">
@@ -112,12 +132,13 @@
                                         @endforeach
                                     </optgroup>
                                 @endforeach
-                                <option value="Not sure yet — I'd like advice" @selected(old('role') === "Not sure yet — I'd like advice")>Not sure yet — I'd like advice</option>
+                                <option value="Not sure yet, I'd like advice" @selected(old('role') === "Not sure yet, I'd like advice")>Not sure yet, I'd like some advice</option>
                             </select>
+                            @error('role')<span class="field-error">{{ $message }}</span>@enderror
                         </label>
 
                         <div style="display:flex; flex-direction:column; gap:7px">
-                            <span style="font-size:13.5px; font-weight:600">Team size</span>
+                            <span style="font-size:14px; font-weight:600">Team size</span>
                             <div style="display:flex; gap:8px">
                                 @foreach (['1' => '1', '2-5' => '2–5', '6+' => '6+'] as $val => $label)
                                     <label class="size-opt">
@@ -128,16 +149,17 @@
                             </div>
                         </div>
 
-                        <label style="display:flex; flex-direction:column; gap:7px; font-size:13.5px; font-weight:600">Work email
-                            <input type="email" name="email" value="{{ old('email') }}" placeholder="you@company.co.uk" autocomplete="email" style="font:inherit; font-weight:400; font-size:15px; padding:13px 14px; border-radius:12px; border:1px solid #D9D4CA; background:#FFFFFF; min-height:48px">
+                        <label @class(['lead-field', 'has-error' => $errors->has('email')])>Work email
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="you@company.co.uk" autocomplete="email" required>
+                            @error('email')<span class="field-error">{{ $message }}</span>@enderror
                         </label>
 
-                        @if ($errors->any())
-                            <p role="alert" style="margin:-6px 0 0; font-size:13px; color:#A12A1E">{{ $errors->first('role') ?: $errors->first('email') ?: $errors->first() }}</p>
+                        @if ($errors->has('team_size'))
+                            <p role="alert" class="field-error">{{ $errors->first('team_size') }}</p>
                         @endif
 
                         <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Get matching profiles <span aria-hidden="true" style="color:#F2711C">→</span></button>
-                        <p style="margin:0; font-size:12.5px; color:#4A5466; text-align:center; line-height:1.5">A specialist replies within 15 minutes, 9am–6pm UK.<br>Your details are never shared.</p>
+                        <p style="margin:0; font-size:13px; color:#4A5466; text-align:center; line-height:1.5">A specialist replies within 15 minutes, 9am–6pm UK.<br>Your details are never shared.</p>
                     </form>
                 @endif
             </div>
@@ -152,7 +174,7 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="#F2711C" stroke-width="1.8"/></svg>
                     Member, London Chamber of Commerce
                 </span>
-                <span>UK Company No. {{ config('sourcewise.company_no') }}</span>
+                <span>UK Company No. {{ setting('company_no') }}</span>
                 <span>UK GDPR data agreement as standard</span>
             </div>
             <div style="flex:1 1 300px; min-width:0; overflow:hidden; border-left:1px solid rgba(246,243,236,0.16); padding-left:32px">
@@ -342,7 +364,7 @@
             <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Why Sourcewise</div>
             <h2 class="h2 font-display" style="font-weight:800; font-size:50px; line-height:1.06; letter-spacing:-0.035em; margin:0 0 22px">Not outsourcing. <em style="color:#F2711C">Your own team member,</em> based offshore.</h2>
             <p style="font-size:16px; line-height:1.7; color:#4A5466; margin:0 0 30px">A named person who works only for you, in your tools, to your standards. You direct the work. We take care of everything else.</p>
-            <div class="zoom" style="border-radius:22px; height:300px"><img src="{{ asset('images/7.jfif') }}" alt="Professional working at a laptop" style="width:100%; height:100%; object-fit:cover; display:block; border-radius:22px"></div>
+            <div class="zoom" style="border-radius:22px; height:300px"><img src="{{ setting_image('img_compare') }}" alt="Professional working at a laptop" style="width:100%; height:100%; object-fit:cover; display:block; border-radius:22px"></div>
         </div>
 
         @php
@@ -373,7 +395,7 @@
 
 {{-- ============ GUARANTEE ============ --}}
 <section class="pad-m" style="position:relative; background:#0B1320; color:#F6F3EC; padding:120px 0; overflow:hidden">
-    <img src="{{ asset('images/image-01.jpg') }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.14">
+    @if (setting_image('img_guarantee'))<img src="{{ setting_image('img_guarantee') }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.14">@endif
     <div style="position:relative; max-width:1240px; margin:0 auto; padding:0 28px">
         <div class="rv" style="display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap; margin-bottom:56px">
             <h2 class="h2 font-display" style="{{ $h2 }}; font-size:56px; max-width:640px">The Sourcewise guarantee. <em style="color:#F2711C">Nothing to lose.</em></h2>
@@ -483,8 +505,8 @@
             <p class="font-display" style="font-size:21px; line-height:1.55; margin:0 0 18px; font-weight:500">"[A short note from Manish: why Sourcewise exists, how you select people, and what clients can expect from you personally.]"</p>
             <p style="font-size:15px; margin:0 0 34px; color:#4A5466"><strong style="color:#0B1320">Manish Gupta</strong> · Director, Sourcewise</p>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); border-top:1px solid #D9D4CA">
-                <div style="padding:18px 16px 0 0"><div style="font-size:11.5px; letter-spacing:0.14em; color:#4A5466; font-weight:600">UK COMPANY NO.</div><div style="font-weight:600; margin-top:6px">{{ config('sourcewise.company_no') }}</div></div>
-                <div style="padding:18px 16px 0 0"><div style="font-size:11.5px; letter-spacing:0.14em; color:#4A5466; font-weight:600">INDIA GSTIN</div><div style="font-weight:600; margin-top:6px">27ABPCS2569B1Z3</div></div>
+                <div style="padding:18px 16px 0 0"><div style="font-size:11.5px; letter-spacing:0.14em; color:#4A5466; font-weight:600">UK COMPANY NO.</div><div style="font-weight:600; margin-top:6px">{{ setting('company_no') }}</div></div>
+                <div style="padding:18px 16px 0 0"><div style="font-size:11.5px; letter-spacing:0.14em; color:#4A5466; font-weight:600">INDIA GSTIN</div><div style="font-weight:600; margin-top:6px">{{ setting('gstin') }}</div></div>
                 <div style="padding:18px 0 0 0"><div style="font-size:11.5px; letter-spacing:0.14em; color:#4A5466; font-weight:600">MEMBER</div><div style="font-weight:600; margin-top:6px">London Chamber of Commerce</div></div>
             </div>
         </div>
@@ -527,7 +549,7 @@
         <div class="rv" style="flex:1 1 320px; min-width:0">
             <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>FAQ</div>
             <h2 class="h2 font-display" style="font-weight:800; font-size:50px; line-height:1.06; letter-spacing:-0.035em; margin:0 0 22px">Questions UK clients ask.</h2>
-            <p style="font-size:15.5px; color:#4A5466; line-height:1.65; margin:0">Anything else? <a href="mailto:{{ config('sourcewise.email') }}" style="font-weight:600">{{ config('sourcewise.email') }}</a> or <a href="tel:{{ config('sourcewise.phone_href') }}" style="font-weight:600">{{ config('sourcewise.phone') }}</a>.</p>
+            <p style="font-size:15.5px; color:#4A5466; line-height:1.65; margin:0">Anything else? <a href="mailto:{{ setting('email') }}" style="font-weight:600">{{ setting('email') }}</a> or <a href="{{ site_tel() }}" style="font-weight:600">{{ setting('phone') }}</a>.</p>
         </div>
         <div class="rv" style="flex:1.6 1 520px; min-width:0; border-top:1px solid #D9D4CA">
             @foreach ($faqs as $i => [$q, $a])
@@ -542,7 +564,7 @@
 
 {{-- ============ FINAL CTA ============ --}}
 <section style="position:relative; background:#0B1320; color:#F6F3EC; overflow:hidden">
-    <img src="{{ asset('images/image-08.jpg') }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.22">
+    @if (setting_image('img_cta'))<img src="{{ setting_image('img_cta') }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.22">@endif
     <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,19,32,0.7), rgba(11,19,32,0.92))"></div>
     <div class="rv pad-m" style="position:relative; max-width:960px; margin:0 auto; padding:130px 28px; text-align:center">
         <div style="display:inline-flex; align-items:center; gap:12px; font-size:12.5px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#F2711C; margin-bottom:24px"><span style="width:36px; height:1px; background:#F2711C"></span>Start this month<span style="width:36px; height:1px; background:#F2711C"></span></div>
@@ -550,19 +572,14 @@
         <p style="margin:0 auto 40px; font-size:18px; color:#C9CFD9; line-height:1.65; max-width:600px">Tell us the role. We'll send 3 matching profiles and your monthly price, free and with no commitment.</p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap">
             <a class="btn" href="#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border-radius:999px; min-height:56px; display:inline-flex; align-items:center; gap:10px">Get matching profiles <span aria-hidden="true">→</span></a>
-            <a class="ghost" href="tel:{{ config('sourcewise.phone_href') }}" style="color:#F6F3EC; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border:1px solid rgba(246,243,236,0.35); border-radius:999px; min-height:56px; display:inline-flex; align-items:center">Call {{ config('sourcewise.phone') }}</a>
+            <a class="ghost" href="{{ site_tel() }}" style="color:#F6F3EC; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border:1px solid rgba(246,243,236,0.35); border-radius:999px; min-height:56px; display:inline-flex; align-items:center">Call {{ setting('phone') }}</a>
         </div>
     </div>
 </section>
 
 @include('partials.footer')
 
-{{-- ============ FLOATING WHATSAPP ============ --}}
-<a class="btn" href="https://wa.me/" aria-label="Chat with us on WhatsApp" style="position:fixed; right:24px; bottom:24px; z-index:30; display:flex; align-items:center; gap:10px; padding:0 20px 0 16px; height:56px; border-radius:999px; background:#0B1320; color:#F6F3EC; text-decoration:none; font-weight:600; font-size:14.5px; border:1px solid rgba(242,113,28,0.6); box-shadow:0 20px 40px -16px rgba(0,0,0,0.6)">
-    <span class="pulse" style="width:10px; height:10px; border-radius:50%; background:#4ADE80"></span>
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z" fill="none" stroke="#F2711C" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.5-2-1.5-2.4-2.4l.9-1-1-2z" fill="#F2711C"/></svg>
-    <span class="hide-m">Chat with us</span>
-</a>
+
 
 @endsection
 

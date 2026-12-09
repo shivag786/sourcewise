@@ -6,18 +6,14 @@
     $url = route('blog.show', $blog);
 @endphp
 
-@section('title', $metaTitle . ' | Sourcewise')
+@section('title', $metaTitle . ' | ' . setting('site_name'))
+@section('canonical', $url)
+@section('og_type', 'article')
+@if ($blog->image_url) @section('og_image', $blog->image_url) @endif
 @section('description', $metaDesc)
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/blog.css') }}">
-<link rel="canonical" href="{{ $url }}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{{ $metaTitle }}">
-<meta property="og:description" content="{{ $metaDesc }}">
-<meta property="og:url" content="{{ $url }}">
-@if ($blog->image_url)<meta property="og:image" content="{{ $blog->image_url }}">@endif
-<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{{ asset('css/blog.css') }}?v={{ filemtime(public_path('css/blog.css')) }}">
 <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',
@@ -27,8 +23,8 @@
     'image' => $blog->image_url,
     'datePublished' => $blog->published_at->toIso8601String(),
     'dateModified' => ($blog->updated_at ?? $blog->published_at)->toIso8601String(),
-    'author' => ['@type' => $blog->author ? 'Person' : 'Organization', 'name' => $blog->author ?: 'Sourcewise'],
-    'publisher' => ['@type' => 'Organization', 'name' => 'Sourcewise'],
+    'author' => ['@type' => 'Organization', 'name' => $blog->author ?: setting('site_name')],
+    'publisher' => array_filter(['@type' => 'Organization', 'name' => setting('site_name'), 'logo' => setting_image('img_logo')]),
     'mainEntityOfPage' => $url,
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>

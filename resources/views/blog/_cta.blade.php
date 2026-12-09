@@ -5,7 +5,7 @@
         <p style="margin:0 auto 36px; font-size:18px; color:#C9CFD9; line-height:1.65; max-width:600px">Tell us the role. We'll send 3 matching profiles and your monthly price, free and with no commitment.</p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap">
             <a class="btn" href="{{ route('home') }}#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border-radius:999px; min-height:56px; display:inline-flex; align-items:center; gap:10px">Get matching profiles <span aria-hidden="true">→</span></a>
-            <a class="ghost" href="tel:{{ config('sourcewise.phone_href') }}" style="color:#F6F3EC; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border:1px solid rgba(246,243,236,0.35); border-radius:999px; min-height:56px; display:inline-flex; align-items:center">Call {{ config('sourcewise.phone') }}</a>
+            <a class="ghost" href="{{ site_tel() }}" style="color:#F6F3EC; text-decoration:none; font-weight:600; font-size:16px; padding:18px 32px; border:1px solid rgba(246,243,236,0.35); border-radius:999px; min-height:56px; display:inline-flex; align-items:center">Call {{ setting('phone') }}</a>
         </div>
     </div>
 </section>

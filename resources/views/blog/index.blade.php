@@ -1,15 +1,11 @@
 @extends('layouts.app')
 
-@section('title', ($category ? $category . ' articles' : 'Blog') . ' | Sourcewise')
+@section('title', ($category ? $category . ' articles' : 'Blog') . ' | ' . setting('site_name'))
+@section('canonical', $posts->currentPage() > 1 || $category ? $posts->url($posts->currentPage()) : route('blog.index'))
 @section('description', 'Guides and insights on offshore staffing, hiring and running a remote team for UK businesses.')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/blog.css') }}">
-@if ($posts->currentPage() > 1 || $category)
-    <link rel="canonical" href="{{ $posts->url($posts->currentPage()) }}">
-@else
-    <link rel="canonical" href="{{ route('blog.index') }}">
-@endif
+<link rel="stylesheet" href="{{ asset('css/blog.css') }}?v={{ filemtime(public_path('css/blog.css')) }}">
 @endpush
 
 @section('content')
