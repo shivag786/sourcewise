@@ -20,6 +20,7 @@ return [
             'security-items.index'  => ['Security', 'lock'],
             'faqs.index'            => ['FAQs', 'help'],
             'testimonials.index'    => ['Testimonials', 'quote'],
+            'blogs.index'           => ['Blog', 'blog'],
         ],
         'Team' => [
             'departments.index' => ['Departments & roles', 'users'],

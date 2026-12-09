@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\BlogController;
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\ComparisonRowController;
 use App\Http\Controllers\Admin\SecurityItemController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +28,8 @@ use App\Http\Controllers\Admin\TestimonialController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/lead', [LeadController::class, 'store'])->name('lead.store');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{blog:slug}', [BlogController::class, 'show'])->name('blog.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -77,6 +81,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('testimonials/reorder', [TestimonialController::class, 'reorder'])->name('testimonials.reorder');
         Route::patch('testimonials/{testimonial}/toggle', [TestimonialController::class, 'toggle'])->name('testimonials.toggle');
         Route::resource('testimonials', TestimonialController::class)->except('show');
+
+        // ---------- blog (newest first, no manual sort) ----------
+        Route::patch('blogs/{blog}/toggle', [AdminBlogController::class, 'toggle'])->name('blogs.toggle');
+        Route::resource('blogs', AdminBlogController::class)->except('show');
 
         // ---------- tables with sort only ----------
         Route::patch('steps/reorder', [StepController::class, 'reorder'])->name('steps.reorder');

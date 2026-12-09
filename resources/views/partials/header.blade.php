@@ -15,6 +15,7 @@
             <a href="{{ route('home') }}#compare">Why Sourcewise</a>
             <a href="{{ route('home') }}#security">Security</a>
             <a href="{{ route('home') }}#faq">FAQ</a>
+            <a href="{{ route('blog.index') }}">Blog</a>
         </nav>
 
         <div style="display:flex; align-items:center; gap:18px">

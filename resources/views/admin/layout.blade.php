@@ -115,7 +115,7 @@
         .field { display: grid; gap: 7px; }
         .field > span { font-weight: 700; font-size: 14px; }
         .field small { color: var(--muted); font-size: 13px; }
-        input[type=text], input[type=number], input[type=email], input[type=password], textarea, select {
+        input[type=text], input[type=number], input[type=email], input[type=password], input[type=datetime-local], textarea, select {
             width: 100%; font: inherit; padding: 10px 14px; border: 1px solid #d0d5dd; border-radius: 10px; background: var(--white); color: var(--text);
             box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s, box-shadow .15s;
         }

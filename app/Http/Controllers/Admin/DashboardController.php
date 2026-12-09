@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\{CaseStudy, ComparisonRow, Department, Faq, Guarantee, Role, SecurityItem, Service, Spotlight, Step, Testimonial};
+use App\Models\{Blog, CaseStudy, ComparisonRow, Department, Faq, Guarantee, Role, SecurityItem, Service, Spotlight, Step, Testimonial};
 
 class DashboardController extends Controller
 {
@@ -20,6 +20,7 @@ class DashboardController extends Controller
             ['Security items',   SecurityItem::count(),  'security-items.index',  'lock'],
             ['FAQs',             Faq::count(),           'faqs.index',            'help'],
             ['Testimonials',     Testimonial::count(),   'testimonials.index',    'quote'],
+            ['Blog posts',       Blog::count(),          'blogs.index',           'blog'],
             ['Departments',      Department::count(),    'departments.index',     'users'],
             ['Roles',            Role::count(),          'departments.index',     'users'],
         ];
