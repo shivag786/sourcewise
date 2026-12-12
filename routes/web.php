@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\ComparisonRowController;
 use App\Http\Controllers\Admin\SecurityItemController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\SuccessStoryController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 
@@ -82,6 +83,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('case-studies/reorder', [CaseStudyController::class, 'reorder'])->name('case-studies.reorder');
         Route::patch('case-studies/{case_study}/toggle', [CaseStudyController::class, 'toggle'])->name('case-studies.toggle');
         Route::resource('case-studies', CaseStudyController::class)->except('show');
+
+        Route::patch('success-stories/reorder', [SuccessStoryController::class, 'reorder'])->name('success-stories.reorder');
+        Route::patch('success-stories/{success_story}/toggle', [SuccessStoryController::class, 'toggle'])->name('success-stories.toggle');
+        Route::resource('success-stories', SuccessStoryController::class)->except('show');
 
         Route::patch('faqs/reorder', [FaqController::class, 'reorder'])->name('faqs.reorder');
         Route::patch('faqs/{faq}/toggle', [FaqController::class, 'toggle'])->name('faqs.toggle');

@@ -45,6 +45,12 @@ class HomeController extends Controller
                     'img' => $r->image, 'alt' => $r->alt,
                 ])->all(),
 
+            'stories' => $q('success_stories')->where('is_active', 1)->get()
+                ->map(fn ($r) => [
+                    'name' => $r->name, 'role' => $r->role, 'company' => $r->company,
+                    'story' => $r->story, 'img' => $r->image,
+                ])->all(),
+
             'steps' => $q('steps')->get()
                 ->map(fn ($r) => [$r->num, $r->when, $r->title, $r->text])->all(),
 

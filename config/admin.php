@@ -15,6 +15,7 @@ return [
             'services.index'        => ['Services', 'grid'],
             'spotlights.index'      => ['Spotlights', 'star'],
             'case-studies.index'    => ['Case studies', 'briefcase'],
+            'success-stories.index' => ['Success stories', 'star'],
             'steps.index'           => ['How it works', 'steps'],
             'guarantees.index'      => ['Guarantees', 'badge'],
             'comparison-rows.index' => ['Comparison table', 'table'],

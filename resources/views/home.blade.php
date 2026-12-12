@@ -43,7 +43,6 @@
 @section('content')
 
 @php
-    $stats3 = [['[X] days', 'to shortlist'], ['[X]', 'professionals placed'], ['[X] mo', 'retained']];
     $eyebrow = 'display:inline-flex; align-items:center; gap:12px; font-size:12.5px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#C4520A; margin-bottom:20px';
     $h2 = "font-weight:800; line-height:1.04; letter-spacing:-0.035em; margin:0";
 @endphp
@@ -56,7 +55,7 @@
     <div style="position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:170px 28px 104px; display:flex; flex-wrap:wrap; gap:64px; align-items:center">
         <div style="flex:1 1 560px; min-width:0">
             <div class="up" style="display:inline-flex; align-items:center; gap:12px; font-size:12.5px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#F2711C">
-                <span style="width:36px; height:1px; background:#F2711C"></span>London-registered · Delivering from India since 2018
+                <span style="width:36px; height:1px; background:#F2711C"></span>UK-FOCUSED STAFFING . INDIA BASED TALENT
             </div>
             <h1 class="up d1 h1 font-display" style="font-weight:800; font-size:76px; line-height:1.0; letter-spacing:-0.035em; margin:26px 0">
                 Dedicated Offshore Staffing for <em style="color:#F2711C">UK Businesses</em>
@@ -68,7 +67,7 @@
                 <a class="btn" href="#get-started" style="background:#F2711C; color:#0B1320; text-decoration:none; padding:17px 30px; border-radius:999px; font-weight:600; font-size:16px; min-height:54px; display:inline-flex; align-items:center; gap:10px">Find your professional <span aria-hidden="true">→</span></a>
                 <a class="ghost" href="#services" style="color:#F6F3EC; text-decoration:none; padding:17px 30px; border-radius:999px; font-weight:600; font-size:16px; min-height:54px; display:inline-flex; align-items:center; border:1px solid rgba(246,243,236,0.35)">Explore services</a>
             </div>
-            @php $heroStats = [['6', 'departments covered'], ['UK hours', 'live overlap, every day'], ['30 days', 'free replacement'], ['£0', 'placement or setup fee']]; @endphp
+            @php $heroStats = [['6+', 'departments covered'], ['UK hours', 'live overlap, every day'], ['30 days', 'free replacement'], ['£0', 'placement or setup fee']]; @endphp
             <div class="up d4" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); border-top:1px solid rgba(246,243,236,0.16); max-width:640px">
                 @foreach ($heroStats as [$v, $l])
                     <div style="padding:22px {{ $loop->last ? '0' : '18px' }} 0 0">
@@ -108,7 +107,9 @@
 
                         <div>
                             <div style="font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#C4520A; margin-bottom:10px">Free · No commitment</div>
-                            <h2 class="font-display" style="font-weight:700; font-size:28px; line-height:1.15; margin:0; letter-spacing:-0.02em">Tell us who you need. Get 3 matching profiles.</h2>
+                            <h2 class="font-display" style="font-weight:700; font-size:28px; line-height:1.15; margin:0; letter-spacing:-0.02em">Tell us what your business needs</h2>
+                            <p>Share your requirements and we'll help you find he right staffing solution.
+                            </p>
                         </div>
 
                         <div class="lead-row">
@@ -158,7 +159,7 @@
                             <p role="alert" class="field-error">{{ $errors->first('team_size') }}</p>
                         @endif
 
-                        <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Get matching profiles <span aria-hidden="true" style="color:#F2711C">→</span></button>
+                        <button class="btn" type="submit" style="font:inherit; font-weight:600; font-size:16px; background:#0B1320; color:#F6F3EC; border:0; border-radius:999px; min-height:56px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px">Discuss your requirement <span aria-hidden="true" style="color:#F2711C">→</span></button>
                         <p style="margin:0; font-size:13px; color:#4A5466; text-align:center; line-height:1.5">A specialist replies within 15 minutes, 9am–6pm UK.<br>Your details are never shared.</p>
                     </form>
                 @endif
@@ -225,8 +226,8 @@
                         @foreach ($tags as $t)<span style="border:1px solid #E7E3DA; padding:5px 11px; border-radius:999px">{{ $t }}</span>@endforeach
                     </div>
                     <div style="margin-top:auto; padding-top:18px; border-top:1px solid #E7E3DA; display:flex; justify-content:space-between; align-items:center">
-                        <span style="font-size:14px; color:#4A5466">from <strong class="font-display" style="font-size:22px; font-weight:600; color:#0B1320">{{ $price }}</strong>/mo</span>
-                        <a href="#get-started" style="font-weight:600; text-decoration:none; font-size:14.5px; display:inline-flex; gap:8px">Get profiles <span class="arrow" aria-hidden="true">→</span></a>
+                        <!-- <span style="font-size:14px; color:#4A5466">from <strong class="font-display" style="font-size:22px; font-weight:600; color:#0B1320">{{ $price }}</strong>/mo</span> -->
+                        <a href="#get-started" style="font-weight:600; text-decoration:none; font-size:14.5px; display:inline-flex; gap:8px">Find Your Professional <span class="arrow" aria-hidden="true">→</span></a>
                     </div>
                 </div>
             </article>
@@ -279,9 +280,9 @@
             <div aria-hidden="true" style="position:absolute; width:520px; height:520px; border-radius:50%; background:rgba(255,255,255,0.05); left:-180px; top:-220px"></div>
             @foreach ($spots as $i => $s)
                 <div data-panel="spot" data-idx="{{ $i }}" class="swap" @if($i !== 0) hidden @endif style="display:flex; flex-wrap:wrap; position:relative">
-                    <div class="pad-spot" style="flex:1.6 1 600px; min-width:0; padding:72px 64px; position:relative; box-sizing:border-box">
+                    <div class="pad-spot" style="flex:1.6 1 600px; min-width:0; padding:1rem; position:relative; box-sizing:border-box">
                         <div style="display:inline-flex; align-items:center; gap:14px; font-size:12.5px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:#FF9A3C"><span style="width:40px; height:1px; background:#FF9A3C"></span>{{ $s['label'] }}</div>
-                        <h2 class="h2 font-display" style="font-weight:800; font-size:64px; line-height:1.02; letter-spacing:-0.035em; margin:26px 0">{{ $s['h1'] }}<br><em style="color:#F2711C">{{ $s['h2'] }}</em></h2>
+                        <h2 class="h2 font-display" style="font-weight:800; font-size:50px; line-height:1.02; letter-spacing:-0.035em; margin:26px 0">{{ $s['h1'] }}<br><em style="color:#F2711C">{{ $s['h2'] }}</em></h2>
                         <p style="margin:0 0 40px; font-size:18px; line-height:1.65; color:#C9CFD9; max-width:620px">{{ $s['body'] }}</p>
                         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:44px">
                             @foreach ($s['checks'] as $c)
@@ -296,7 +297,7 @@
                     <div class="zoom" style="flex:1 1 380px; min-width:0; min-height:520px; position:relative">
                         <img src="{{ asset('images/'.$s['img']) }}" alt="{{ $s['alt'] }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block">
                         <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(11,19,32,0.55) 0%, rgba(11,19,32,0) 30%), linear-gradient(0deg, rgba(11,19,32,0.85) 0%, rgba(11,19,32,0) 40%)"></div>
-                        <div style="position:absolute; left:32px; right:32px; bottom:30px">
+                        <div style="position:absolute; left:32px; right:32px; bottom:30px;display: none;">
                             <div class="font-display" style="font-size:22px; font-weight:500">Delivered from Pune, India</div>
                             <div style="font-size:14px; color:#C9CFD9; margin-top:4px">{{ $s['tags'] }}</div>
                         </div>
@@ -413,47 +414,47 @@
     </div>
 </section>
 
-{{-- ============ CASE STUDIES ============ --}}
-<section id="case-studies" class="pad-m" style="background:#FFFFFF; border-top:1px solid #E7E3DA; padding:120px 0">
+{{-- ============ SUCCESS STORIES (managed in Admin → Success stories) ============ --}}
+@if (!empty($stories))
+<section id="success-stories" class="pad-m" style="background:linear-gradient(180deg, #FFF4EA 0%, #FFFFFF 70%); border-top:1px solid #E7E3DA; padding:120px 0; scroll-margin-top:20px">
     <div style="max-width:1240px; margin:0 auto; padding:0 28px">
-        <div class="rv" style="text-align:center; max-width:860px; margin:0 auto 36px">
-            <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Case studies<span style="width:36px; height:1px; background:#C4520A"></span></div>
-            <h2 class="h2 font-display" style="{{ $h2 }}; font-size:56px">Real teams. <em style="color:#F2711C">Measurable results</em> across industries.</h2>
-        </div>
-        <div class="rv" style="display:flex; justify-content:center; margin-bottom:44px">
-            <div role="tablist" aria-label="Case studies by industry" style="display:inline-flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:6px; border-radius:999px; background:#F6F3EC; border:1px solid #E7E3DA">
-                @foreach ($cases as $i => $c)
-                    <button type="button" role="tab" class="seg {{ $i === 0 ? 'on' : '' }}" data-group="case" data-idx="{{ $i }}">{{ $c['label'] }}</button>
-                @endforeach
-            </div>
+        <div class="rv" style="text-align:center; max-width:760px; margin:0 auto 56px">
+            <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Real people<span style="width:36px; height:1px; background:#C4520A"></span></div>
+            <h2 class="h2 font-display" style="{{ $h2 }}; font-size:56px; color:#F2711C">Success Stories</h2>
+            <p style="margin:18px auto 0; font-size:17px; line-height:1.65; color:#4A5466; max-width:620px">Real people, real careers, real transformations. See how our placements have changed lives and businesses.</p>
         </div>
 
-        @foreach ($cases as $i => $c)
-            <article data-panel="case" data-idx="{{ $i }}" class="rv" @if($i !== 0) hidden @endif style="display:flex; flex-wrap:wrap; background:#FFFFFF; border:1px solid #E7E3DA; border-radius:32px; overflow:hidden; box-shadow:0 50px 100px -60px rgba(11,19,32,0.35)">
-                <div class="zoom" style="flex:1 1 460px; min-width:0; min-height:480px; position:relative">
-                    <img src="{{ asset('images/'.$c['img']) }}" alt="{{ $c['alt'] }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block">
-                    <div style="position:absolute; left:24px; top:24px; background:rgba(11,19,32,0.78); backdrop-filter:blur(8px); color:#F6F3EC; padding:10px 16px; border-radius:999px; font-size:13px; font-weight:500">{{ $c['industry'] }}</div>
-                </div>
-                <div class="pad-card" style="flex:1.15 1 480px; min-width:0; padding:56px; display:flex; flex-direction:column; box-sizing:border-box">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:36px">
-                        <div class="font-display" style="border:1px solid #E7E3DA; border-radius:16px; padding:18px 26px; font-size:22px; font-weight:600; letter-spacing:-0.02em">{{ $c['client'] }}</div>
-                        <span style="background:#F6F3EC; border:1px solid #E7E3DA; padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:600; color:#2B3444">{{ $c['dept'] }}</span>
-                    </div>
-                    <p class="font-display" style="margin:0 0 32px; font-size:32px; line-height:1.32; letter-spacing:-0.02em; color:#2B3444; font-weight:700"><strong style="font-weight:600; color:#0B1320">{{ $c['lead'] }}</strong> {{ $c['rest'] }}</p>
-                    <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-top:1px solid #E7E3DA; margin-bottom:40px">
-                        @foreach ($stats3 as [$v, $l])
-                            <div style="padding:20px 12px 0 0"><div class="font-display" style="font-size:30px; color:#C4520A; font-weight:700">{{ $v }}</div><div style="font-size:13px; color:#4A5466; margin-top:2px">{{ $l }}</div></div>
-                        @endforeach
-                    </div>
-                    <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap">
-                        <a href="#case-studies" style="font-weight:600; font-size:15px; text-decoration:underline; text-underline-offset:4px">See all case studies →</a>
-                        <a class="ghost" href="#case-studies" style="color:#0B1320; text-decoration:none; font-weight:600; font-size:15px; padding:15px 26px; border:1px solid #0B1320; border-radius:999px; min-height:50px; display:inline-flex; align-items:center; gap:8px">Read the full story <span aria-hidden="true">→</span></a>
-                    </div>
-                </div>
-            </article>
-        @endforeach
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap:28px">
+            @foreach ($stories as $st)
+                <figure class="rv lift story" style="margin:0; background:#FFFFFF; border:1px solid #F3D9C4; border-top:5px solid #F2711C; border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:26px; box-shadow:0 30px 70px -50px rgba(196,82,10,0.45)">
+                    <figcaption style="display:flex; gap:22px; align-items:flex-start">
+                        <span style="position:relative; flex:0 0 auto">
+                            @if ($st['img'])
+                                <img src="{{ asset('images/'.$st['img']) }}" alt="Photo of {{ $st['name'] }}" loading="lazy" style="width:124px; height:150px; object-fit:cover; border-radius:16px; display:block; border:3px solid #FFE3CC">
+                            @else
+                                <span aria-hidden="true" class="font-display" style="width:124px; height:150px; border-radius:16px; background:#FFE3CC; color:#C4520A; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700">{{ mb_substr($st['name'], 0, 1) }}</span>
+                            @endif
+                            <span aria-hidden="true" style="position:absolute; right:-10px; bottom:-10px; width:36px; height:36px; border-radius:50%; background:#F2711C; border:3px solid #FFFFFF; display:flex; align-items:center; justify-content:center">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                            </span>
+                        </span>
+                        <span style="padding-top:6px; min-width:0">
+                            <strong class="font-display" style="display:block; font-size:22px; font-weight:700; letter-spacing:-0.01em">{{ $st['name'] }}</strong>
+                            <span style="display:block; margin-top:6px; font-size:15px; font-weight:600; color:#C4520A">{{ $st['role'] }}</span>
+                            @if ($st['company'])<span style="display:block; margin-top:4px; font-size:14px; color:#4A5466">{{ $st['company'] }}</span>@endif
+                        </span>
+                    </figcaption>
+                    <blockquote style="margin:0; position:relative; padding-left:34px">
+                        <span aria-hidden="true" class="font-display" style="position:absolute; left:0; top:-8px; font-size:52px; line-height:1; color:#F2711C; font-weight:800">&ldquo;</span>
+                        <p class="story-text" style="margin:0; font-size:15.5px; line-height:1.7; color:#2B3444; font-style:italic; white-space:pre-line">{{ $st['story'] }}</p>
+                        <button type="button" class="story-more" hidden style="margin-top:12px; padding:0; background:none; border:0; font:inherit; font-size:14.5px; font-weight:600; color:#C4520A; cursor:pointer; text-decoration:underline; text-underline-offset:4px">Read more</button>
+                    </blockquote>
+                </figure>
+            @endforeach
+        </div>
     </div>
 </section>
+@endif
 
 {{-- ============ TESTIMONIALS ============ --}}
 <section class="pad-m" style="max-width:1240px; margin:0 auto; padding:120px 28px">
@@ -501,8 +502,10 @@
         </div>
         <div class="rv" style="flex:1 1 480px; min-width:0">
             <div style="{{ $eyebrow }}"><span style="width:36px; height:1px; background:#C4520A"></span>Who's behind Sourcewise</div>
-            <h2 class="h2 font-display" style="font-weight:800; font-size:48px; line-height:1.08; letter-spacing:-0.035em; margin:0 0 24px">Built in Pune since 2018. <em style="color:#F2711C">Registered in London</em> for UK clients.</h2>
-            <p class="font-display" style="font-size:21px; line-height:1.55; margin:0 0 18px; font-weight:500">"[A short note from Manish: why Sourcewise exists, how you select people, and what clients can expect from you personally.]"</p>
+            <h2 class="h2 font-display" style="font-weight:800; font-size:48px; line-height:1.08; letter-spacing:-0.035em; margin:0 0 24px">Built for UK businesses. <em style="color:#F2711C">Powered by talent across India.</em></h2>
+            <p class="font-display" style="font-size:19px; line-height:1.6; margin:0 0 16px; font-weight:500">Sourcewise was built with a simple belief: businesses should be able to find the right people without the complexity and cost of traditional hiring.</p>
+            <p style="font-size:16px; line-height:1.7; margin:0 0 16px; color:#2B3444">Since 2018, we've been helping UK businesses build dedicated offshore teams by connecting them with skilled professionals from across India. We believe in giving our clients the freedom to interview, choose and work directly with their professionals, while we take care of employment, equipment and ongoing management.</p>
+            <p style="font-size:16px; line-height:1.7; margin:0 0 24px; color:#2B3444; font-weight:600">No shared resources. No unnecessary complexity. Just dedicated people who become an extension of your team.</p>
             <p style="font-size:15px; margin:0 0 34px; color:#4A5466"><strong style="color:#0B1320">Manish Gupta</strong> · Director, Sourcewise</p>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); border-top:1px solid #D9D4CA">
                 <div style="padding:18px 16px 0 0"><div style="font-size:11.5px; letter-spacing:0.14em; color:#4A5466; font-weight:600">UK COMPANY NO.</div><div style="font-weight:600; margin-top:6px">{{ setting('company_no') }}</div></div>
@@ -586,7 +589,23 @@
 @push('scripts')
 <script>
 (function () {
-    // ---- generic tab groups (spotlight + case studies) ----
+    // ---- success stories: clamp long stories, add "Read more" ----
+    document.querySelectorAll('.story').forEach(function (card) {
+        var text = card.querySelector('.story-text'), btn = card.querySelector('.story-more');
+        text.style.display = '-webkit-box';
+        text.style.webkitBoxOrient = 'vertical';
+        text.style.webkitLineClamp = '7';
+        text.style.overflow = 'hidden';
+        if (text.scrollHeight <= text.clientHeight + 2) return; // short story, no button needed
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+            var open = text.style.webkitLineClamp === 'unset';
+            text.style.webkitLineClamp = open ? '7' : 'unset';
+            btn.textContent = open ? 'Read more' : 'Show less';
+        });
+    });
+
+    // ---- generic tab groups (spotlight) ----
     document.querySelectorAll('[data-group]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var g = btn.dataset.group, i = btn.dataset.idx;
